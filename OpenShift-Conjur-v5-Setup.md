@@ -9,16 +9,68 @@ If you used an unresolvable DNS name, make sure that you can access the server u
 echo "<ip-of-master-oc> <dns-name>" | sudo tee -a /etc/hosts
 ```
 
-# Permission setup
+## Replacing the identity provider
+
+By default, OpenShift doesn't allow anyone to log in from the CLI/webconsole so we will replace the default identity provider with one that uses an htpasswd file.
+
+Perform these steps on your OpenShift master:
+Open `/etc/origin/master/master-config.yaml`. You have to remove any old `identityProviders` and replace it with our new one:
+```
+...
+oauthConfig:
+  identityProviders:
+  - name: file_htpasswd_provider
+    challenge: true
+    login: true
+    mappingMethod: claim
+    provider:
+      apiVersion: v1
+      kind: HTPasswdPasswordIdentityProvider
+      file: /etc/origin/openshift-htpasswd
+...
+```
+
+As you can see we will use `/etc/origin/openshift-htpasswd` as our user-to-password mapping file.
+
+Restart all relevant services on master and then on all the nodes:
+```
+$ sudo systemctl restart atomic-openshift-master-api.service
+$ sudo systemctl restart atomic-openshift-master-controllers.service
+```
+
+## Permission setup
 
 We will need 3 accounts set up:
 1. Cluster super administrator
 1. Namespace administrator
 1. Local developer
 
-# Deploying the cluster
+Perform these steps on your OpenShift master:
+```
+$ yum install httpd-tools
+$ htpasswd -Bb -c /etc/origin/openshift-htpasswd developer <password>
+Adding password for user developer
+
+$ htpasswd -Bb /etc/origin/openshift-htpasswd admin <password>
+Adding password for user admin
+
+$ htpasswd -Bb /etc/origin/openshift-htpasswd superadmin <password>
+Adding password for user superadmin
+```
+
+Log into the webconsole (`https://<cluster-dns-name>:8443`) with all 3 usernames to ensure that all users can log in. 
+
+```
+oc adm policy add-role-to-user registry-editor developer -n default
+oc adm policy add-role-to-user basic-user developer -n default
+oc adm policy add-role-to-user edit developer -n default
+oc adm policy add-role-to-user admin admin -n default
+oc adm policy add-cluster-role-to-user cluster-admin superadmin
+```
 
 ## Access to the built-in registry
+
+### Allowing Docker to use it
 
 If this is a completely new cluster, you will need to make a few changes to have the Docker Registry accessible over https. Since we won't be creating valid SSL certificates, we will need to make our local machine be accessible over an insecure connection from the local daemon.
 
@@ -33,7 +85,7 @@ Edit your version of `daemon.json` for your OS. On an Linux and OSX machine this
 
 You *must* restart your Docker daemon after this change either using the UI on OSX or on Linux restarting the service (`sudo systemctl restart docker`).
 
-## Testing the registry access
+### Testing the registry access
 
 To test that your registry is working properly, you can try logging in. In this example, our DNS name is `foo.bar.local`.
 ```
