@@ -104,10 +104,11 @@ You *must* restart your Docker daemon after this change either using the UI on O
 
 ### Testing the registry access
 
+_You must have working `oc login` to do this step!_
+
 To test that your registry is working properly, you can try logging in. In this example, our DNS name is `foo.bar.local`.
 ```
-docker login foo.bar.local
-Username:
-Password:
-...
+$ docker login -u superadmin -p $(oc whoami -t) foo.bar.local
+WARNING! Using --password via the CLI is insecure. Use --password-stdin.
+Login Succeeded
 ```
