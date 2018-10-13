@@ -18,7 +18,7 @@ We will need 3 accounts set up:
 
 # Deploying the cluster
 
-## Accessing the built-in registry
+## Access to the built-in registry
 
 If this is a completely new cluster, you will need to make a few changes to have the Docker Registry accessible over https. Since we won't be creating valid SSL certificates, we will need to make our local machine be accessible over an insecure connection from the local daemon.
 
@@ -33,8 +33,12 @@ Edit your version of `daemon.json` for your OS. On an Linux and OSX machine this
 
 You *must* restart your Docker daemon after this change either using the UI on OSX or on Linux restarting the service (`sudo systemctl restart docker`).
 
-# Deploying the demo application
+## Testing the registry access
 
-# Conjur UI
-
-# Verifying the data
+To test that your registry is working properly, you can try logging in. In this example, our DNS name is `foo.bar.local`.
+```
+docker login foo.bar.local
+Username:
+Password:
+...
+```
