@@ -19,6 +19,6 @@ echo “$(dig +short <cluster-master-dns-name>) conjur-master-conjur-cluster.rou
 
 ## Accessing the UI
 
-After this, all we will need to do is type `https://conjur-master-conjur-cluster.router.default.svc.cluster.local` into our browser
+After this, all we will need to do is type `https://conjur-master-conjur-cluster.router.default.svc.cluster.local` into our browser. Username will be `admin` and the password will be the value of `CONJUR_ADMIN_PASSWORD` from the previous steps.
 
 _Note: You may need to click through the certificate warning messages_
