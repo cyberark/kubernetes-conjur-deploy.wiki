@@ -65,6 +65,7 @@ oc adm policy add-role-to-user registry-editor developer -n default
 oc adm policy add-role-to-user basic-user developer -n default
 oc adm policy add-role-to-user edit developer -n default
 oc adm policy add-role-to-user admin admin -n default
+oc adm policy add-role-to-user cluster-admin admin -n default
 oc adm policy add-cluster-role-to-user cluster-admin superadmin
 ```
 
