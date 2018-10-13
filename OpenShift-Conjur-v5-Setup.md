@@ -83,7 +83,7 @@ Password:
 ### Enabling the public route 
 This step will bind the hostname of your cluster to the 
 ```
-$ oc create route passthrough docker-registry-public --service docker-registry --hostname <dns-name-of-master-node>
+$ oc create route passthrough docker-registry-public --service docker-registry --hostname <dns-name-of-master-node> -n default
 route "docker-registry-public" created
 ```
 
