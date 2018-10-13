@@ -16,10 +16,10 @@ $ cd kubernetes-conjur-deploy
 [kubernetes-conjur-deploy] $
 ```
 
-# Deploy the test app
+# Deploy the Conjur cluster
 
 TODO
 
-# Verifying the data
+# Verifying that the cluster is deployed
 
 TODO
