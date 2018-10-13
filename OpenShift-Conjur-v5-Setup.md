@@ -69,9 +69,25 @@ oc adm policy add-role-to-user cluster-admin admin -n default
 oc adm policy add-cluster-role-to-user cluster-admin superadmin
 ```
 
+## Log in remotely to OpenShift
+
+Now we should be able to log in remotely using the `oc` tool:
+```
+oc login <dns-of-master>
+Username: superadmin
+Password: 
+```
+
 ## Access to the built-in registry
 
-### Allowing Docker to use it
+### Enabling the public route 
+This step will bind the hostname of your cluster to the 
+```
+$ oc create route passthrough docker-registry-public --service docker-registry --hostname <dns-name-of-master-node>
+route "docker-registry-public" created
+```
+
+### Allowing local Docker to use it
 
 If this is a completely new cluster, you will need to make a few changes to have the Docker Registry accessible over https. Since we won't be creating valid SSL certificates, we will need to make our local machine be accessible over an insecure connection from the local daemon.
 
