@@ -10,7 +10,7 @@ Since OpenShift decides where to route your request based on the hostname, we ne
 
 ## Linking the cluster IP to expected hostname
 
-This DNS name we must link up with the cluster IP in our machine's DNS resolver since we do not have a full DNS server. If the result of the previous step is `https://conjur-master-conjur-cluster.router.default.svc.cluster.local` we will need to add a mapping to our `/etc/hosts` file for it:
+This DNS name we must link up with the cluster IP in our machine's DNS resolver since we do not have an external DNS server available to us. If the result of the previous step is `https://conjur-master-conjur-cluster.router.default.svc.cluster.local` we will need to add a mapping to our `/etc/hosts` file for it:
 
 _Note: You will need `dig` tool available in your shell_
 ```
