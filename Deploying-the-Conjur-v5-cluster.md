@@ -37,9 +37,16 @@ There are a series of scripts in the root of the repository numbered 0-8, each p
 
 # Verifying that the cluster is deployed
 
-* Visit the namespace in the UI and ensure there are no errors
-* Login to the cluster via CLI
-* Set up access to the web UI via hosts file (see [Using the Conjur UI](https://github.com/cyberark/kubernetes-conjur-deploy/wiki/Using-the-Conjur-UI))
-* RSH/exec into the CLI pod and try it out
+## Visit the namespace in the UI and ensure there are no errors
+Log in to the OC console (port 8443 by default) and select the namespace you chose for your Conjur cluster. From there you will be alerted to any errors running any of the images, and can view the logs for each pod.
 
-TODO: Needs more ideas and instructions.
+## Access the web UI
+Following the instructions at [Using the Conjur UI](https://github.com/cyberark/kubernetes-conjur-deploy/wiki/Using-the-Conjur-UI) you can access Conjur's web UI. You can also confirm the health of the cluster at `/health`.
+
+## Login to the cluster via the CLI
+After following the instructions for accessing the web UI, you can use the same domain and credentials to control the cluster via the [Conjur CLI](https://hub.docker.com/r/cyberark/conjur-cli/).
+
+## rsh/exec into the CLI pod and try it out
+TODO: Is this worth its own point, or just wrap it into the above?
+
+TODO: Maybe some more ideas?
