@@ -15,7 +15,7 @@ echo "<ip-of-oc-master> <dns-name>" | sudo tee -a /etc/hosts
 
 ## Replacing the identity provider
 
-By default, OpenShift uses the [DenyAll](https://docs.openshift.com/container-platform/3.9/install_config/configuring_authentication.html#DenyAllPasswordIdentityProvider) for the CLI/webconsole so we will replace the default identity provider with the [Htpasswd provider](https://docs.openshift.com/container-platform/3.9/install_config/configuring_authentication.html#HTPasswdPasswordIdentityProvider).
+By default, OpenShift uses the [DenyAll provider](https://docs.openshift.com/container-platform/3.9/install_config/configuring_authentication.html#DenyAllPasswordIdentityProvider) for the CLI/webconsole so we will replace the default identity provider with the [Htpasswd provider](https://docs.openshift.com/container-platform/3.9/install_config/configuring_authentication.html#HTPasswdPasswordIdentityProvider).
 
 Perform these steps on your OpenShift master:
 Open `/etc/origin/master/master-config.yaml`. You have to remove any old `identityProviders` and replace it with our new one:
