@@ -39,7 +39,7 @@ There are a series of scripts in the root of the repository numbered 0-8, each p
 
 * Visit the namespace in the UI and ensure there are no errors
 * Login to the cluster via CLI
-* Set up access to the web UI via hosts file
+* Set up access to the web UI via hosts file (see [Using the Conjur UI](https://github.com/cyberark/kubernetes-conjur-deploy/wiki/Using-the-Conjur-UI)
 * RSH/exec into the CLI pod and try it out
 
 TODO: Needs more ideas and instructions.
