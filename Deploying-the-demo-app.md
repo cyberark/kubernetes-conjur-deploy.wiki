@@ -21,6 +21,8 @@ $ cd kubernetes-conjur-demo
 
 ## Using the `geri-special-branch` branch
 
+TODO: Remove this section if the PRs get merged
+
 There are a couple of issues outstanding for master branch of the codebase so you will need the `geri-special-branch` checked out in the repo:
 ```
 $ git checkout geri-special-branch
