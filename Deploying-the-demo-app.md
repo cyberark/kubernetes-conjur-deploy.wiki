@@ -47,6 +47,9 @@ export AUTHENTICATOR_ID=<service-id>
 ```
 source cluster.env
 ```
+
+As with the deployment step there are a series of scripts in the root of the repository numbered 0-7, each performs a step as described in the filename. The file `start` runs each in series to deploy the test app from start to finish. When complete, it will have created a small app (TODO: description of the app here). Finally it will print out a demonstration of secrets used in the app retrieved from Conjur.
+
 - Manual scripts run
   - End of script 1 might not work but not a blocker
 - The init flow does not work and can be skipped by commenting out the call to `deploy_init_container_app` in script 6 of the demo (you may also want to comment out the init validation in script 7)
