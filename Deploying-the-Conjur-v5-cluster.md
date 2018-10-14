@@ -21,16 +21,18 @@ $ cd kubernetes-conjur-deploy
 Prepare your terminal environment as described in the [kubernetes-conjur-deploy README.md](https://github.com/cyberark/kubernetes-conjur-deploy#setup). An example is below.
 
 ```
-export CONJUR_VERSION=5
+export OSHIFT_CLUSTER_ADMIN_USERNAME=cadmin # must match your configuration
+export OSHIFT_CONJUR_ADMIN_USERNAME=cadmin  # must match your configuration
+
+export CONJUR_NAMESPACE_NAME=conjur-cluster-5-1-2 # can be set to anything
+export CONJUR_APPLIANCE_IMAGE=registry2.itci.conjur.net/conjur-appliance:5.1.2 # must match your local appliance image
+export CONJUR_ACCOUNT=conjur-account # can be set to anything
+export CONJUR_ADMIN_PASSWORD=SuperSecret # can be set to anything
+export CONJUR_VERSION=5 # this version must match the version of the CONJUR_APPLIANCE_IMAGE
+
+export DOCKER_REGISTRY_PATH=openshift-39.itci.conjur.net # must point to your openshift docker registry
+
 export PLATFORM=openshift
-export OSHIFT_CLUSTER_ADMIN_USERNAME=superadmin
-export OSHIFT_CONJUR_ADMIN_USERNAME=developer
-export DOCKER_REGISTRY_PATH=registry.foo.bar.local
-export CONJUR_NAMESPACE_NAME=conjur-cluster
-export CONJUR_APPLIANCE_IMAGE=your-registry.local/conjur-appliance:5.2.1
-export CONJUR_ACCOUNT=my-org-name
-export CONJUR_ADMIN_PASSWORD=SpecialSecret123
-export AUTHENTICATOR_ID=anything-I-like
 ```
 
 There are a series of scripts in the root of the repository numbered 0-8, each performs a step as described in the filename. The file `start` runs each in series to deploy the cluster from start to finish. When complete, it will have created a Conjur cluster comprised of one master, two standbys, and two followers. Finally it will print out the necessary info for interacting with Conjur.
