@@ -37,4 +37,9 @@ There are a series of scripts in the root of the repository numbered 0-8, each p
 
 # Verifying that the cluster is deployed
 
-TODO
+* Visit the namespace in the UI and ensure there are no errors
+* Login to the cluster via CLI
+* Set up access to the web UI via hosts file
+* RSH/exec into the CLI pod and try it out
+
+TODO: Needs more ideas and instructions.
