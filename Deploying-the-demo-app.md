@@ -19,20 +19,7 @@ $ cd kubernetes-conjur-demo
 [kubernetes-conjur-demo] $
 ```
 
-## Using the `geri-special-branch` branch
-
-TODO: Remove this section if the PRs get merged
-
-There are a couple of issues outstanding for master branch of the codebase so you will need the `geri-special-branch` checked out in the repo:
-```
-$ git checkout geri-special-branch
-Branch 'geri-special-branch' set up to track remote branch 'geri-special-branch' from 'origin'.
-Switched to a new branch 'geri-special-branch'
-```
-
 ## Deploy the test app
-
-deploy demo app using `kubernetes-conjur-demo` in `geri-special-branch`
 
 In addition to the environment variables used in [deploying Conjur](https://github.com/cyberark/kubernetes-conjur-deploy/wiki/Deploying-the-Conjur-v5-cluster#deploy-the-conjur-cluster), to deploy
 the demo app you must also set the following environment variables:
@@ -42,12 +29,7 @@ export AUTHENTICATOR_ID=openshift-test # can be set to anything (should indicate
 export TEST_APP_NAMESPACE_NAME=test-app # can be set to anything
 ```
 
-As with the deployment step there are a series of scripts in the root of the repository numbered 0-7, each performs a step as described in the filename. The file `start` runs each in series to deploy the test app from start to finish. When complete, it will have created a small app (TODO: description of the app here). Finally it will print out a demonstration of secrets used in the app retrieved from Conjur.
-
-- Manual scripts run
-  - End of script 1 might not work but not a blocker
-- The init flow does not work and can be skipped by commenting out the call to `deploy_init_container_app` in script 6 of the demo (you may also want to comment out the init validation in script 7)
+As with the deployment step there are a series of scripts in the root of the repository numbered 0-7, each performs a step as described in the filename. The file `start` runs each in series to deploy the test app from start to finish. When complete, it will have deployed a small app that retrieves a secret using Summon and via the Conjur REST API and returns the secret when queried. Finally it will print out a demonstration of the secret having been successfully retrieved from Conjur.
 
 ## Verify that it works
-* What would go here, since the last step prints the proof?
-TODO
+When the final script is run, you will see that the two different flows (Conjur authentication via sidecar authenticator and via init container authenticator) are both able to retrieve a secret from Conjur either via Summon or using the Conjur REST API.
