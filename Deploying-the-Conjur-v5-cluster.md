@@ -18,7 +18,20 @@ $ cd kubernetes-conjur-deploy
 
 # Deploy the Conjur cluster
 
-TODO
+Prepare your terminal environment as described in the [kubernetes-conjur-deploy README.md](https://github.com/cyberark/kubernetes-conjur-deploy#setup). An example is below.
+
+```
+export CONJUR_VERSION=5
+export PLATFORM=openshift
+export OSHIFT_CLUSTER_ADMIN_USERNAME=superadmin
+export OSHIFT_CONJUR_ADMIN_USERNAME=developer
+export DOCKER_REGISTRY_PATH=registry.foo.bar.local
+export CONJUR_NAMESPACE_NAME=conjur-cluster
+export CONJUR_APPLIANCE_IMAGE=your-registry.local/conjur-appliance:5.2.1
+export CONJUR_ACCOUNT=my-org-name
+export CONJUR_ADMIN_PASSWORD=SpecialSecret123
+export AUTHENTICATOR_ID=anything-I-like
+```
 
 # Verifying that the cluster is deployed
 
