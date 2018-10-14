@@ -2,9 +2,10 @@
 
 _Assumes that you are using a working OpenShift Origin cluster v3.9_
 
-https://docs.openshift.com/container-platform/3.9/getting_started/install_openshift.html
+These documents are a good place to get started, but we recommend prior experience with OpenShift.
 
-https://docs.openshift.com/container-platform/3.9/install_config/install/quick_install.html
+* https://docs.openshift.com/container-platform/3.9/getting_started/install_openshift.html
+* https://docs.openshift.com/container-platform/3.9/install_config/install/quick_install.html
 
 ## DNS name use
 
