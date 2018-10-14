@@ -46,9 +46,4 @@ Log in to the OC console (port 8443 by default) and select the namespace you cho
 Following the instructions at [Using the Conjur UI](https://github.com/cyberark/kubernetes-conjur-deploy/wiki/Using-the-Conjur-UI) you can access Conjur's web UI. You can also confirm the health of the cluster at `/health`.
 
 ## Login to the cluster via the CLI
-After following the instructions for accessing the web UI, you can use the same domain and credentials to control the cluster via the [Conjur CLI](https://hub.docker.com/r/cyberark/conjur-cli/).
-
-## rsh/exec into the CLI pod and try it out
-TODO: Is this worth its own point, or just wrap it into the above?
-
-TODO: Maybe some more ideas?
+After following the instructions for accessing the web UI, you can use the same domain and credentials to control the cluster via the [Conjur CLI](https://hub.docker.com/r/cyberark/conjur-cli/). YOu can use the CLI locally, or use the CLI pod in the cluster.
