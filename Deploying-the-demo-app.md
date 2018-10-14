@@ -33,17 +33,15 @@ Switched to a new branch 'geri-special-branch'
 deploy demo app using `kubernetes-conjur-demo` in `geri-special-branch`
 - Add these to a file `cluster.env`
 ```
-export OSHIFT_CLUSTER_ADMIN_USERNAME=superadmin
-export OSHIFT_CONJUR_ADMIN_USERNAME=superadmin
-export CONJUR_NAMESPACE_NAME=conjur-cluster
-export DOCKER_REGISTRY_PATH=<dns-name-of-cluster>
-export AUTHENTICATOR_ID=openshift-service-id
-export CONJUR_ADMIN_PASSWORD=<conjur-admin-password>
-export CONJUR_VERSION=5
-export TEST_APP_NAMESPACE_NAME=test-app
-export CONJUR_APPLIANCE_IMAGE=registry2.itci.conjur.net/conjur-appliance:5.1.2
-export CONJUR_ACCOUNT=conjur-account
-export PLATFORM=openshift
+export TEST_APP_NAMESPACE_NAME=test-app #for project/namespace in OC
+
+# Below must match what was used in the deploy step
+export CONJUR_NAMESPACE_NAME=<conjur-namespace-name>
+export DOCKER_REGISTRY_URL=<registry-domain>
+export DOCKER_REGISTRY_PATH=<registry-domain>/<additional-pathing>
+export CONJUR_ACCOUNT=<account-name>
+export CONJUR_ADMIN_PASSWORD=<admin-password>
+export AUTHENTICATOR_ID=<service-id>
 ```
 - Source that file into your shell
 ```
