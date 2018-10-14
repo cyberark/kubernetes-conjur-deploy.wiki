@@ -33,21 +33,13 @@ Switched to a new branch 'geri-special-branch'
 ## Deploy the test app
 
 deploy demo app using `kubernetes-conjur-demo` in `geri-special-branch`
-- Add these to a file `cluster.env`
-```
-export TEST_APP_NAMESPACE_NAME=test-app #for project/namespace in OC
 
-# Below must match what was used in the deploy step
-export CONJUR_NAMESPACE_NAME=<conjur-namespace-name>
-export DOCKER_REGISTRY_URL=<registry-domain>
-export DOCKER_REGISTRY_PATH=<registry-domain>/<additional-pathing>
-export CONJUR_ACCOUNT=<account-name>
-export CONJUR_ADMIN_PASSWORD=<admin-password>
-export AUTHENTICATOR_ID=<service-id>
+In addition to the environment variables used in [deploying Conjur](https://github.com/cyberark/kubernetes-conjur-deploy/wiki/Deploying-the-Conjur-v5-cluster#deploy-the-conjur-cluster), to deploy
+the demo app you must also set the following environment variables:
+
 ```
-- Source that file into your shell
-```
-source cluster.env
+export AUTHENTICATOR_ID=openshift-test # can be set to anything (should indicate deploy env)
+export TEST_APP_NAMESPACE_NAME=test-app # can be set to anything
 ```
 
 As with the deployment step there are a series of scripts in the root of the repository numbered 0-7, each performs a step as described in the filename. The file `start` runs each in series to deploy the test app from start to finish. When complete, it will have created a small app (TODO: description of the app here). Finally it will print out a demonstration of secrets used in the app retrieved from Conjur.
