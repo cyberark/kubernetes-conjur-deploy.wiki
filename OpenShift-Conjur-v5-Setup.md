@@ -2,16 +2,20 @@
 
 _Assumes that you are using a working OpenShift Origin cluster v3.9_
 
+https://docs.openshift.com/container-platform/3.9/getting_started/install_openshift.html
+
+https://docs.openshift.com/container-platform/3.9/install_config/install/quick_install.html
+
 ## DNS name use
 
 If you used an unresolvable DNS name, make sure that you can access the server using that DNS name
 ```
-echo "<ip-of-master-oc> <dns-name>" | sudo tee -a /etc/hosts
+echo "<ip-of-oc-master> <dns-name>" | sudo tee -a /etc/hosts
 ```
 
 ## Replacing the identity provider
 
-By default, OpenShift doesn't allow anyone to log in from the CLI/webconsole so we will replace the default identity provider with one that uses an htpasswd file.
+By default, OpenShift uses the [DenyAll](https://docs.openshift.com/container-platform/3.9/install_config/configuring_authentication.html#DenyAllPasswordIdentityProvider) for the CLI/webconsole so we will replace the default identity provider with the [Htpasswd provider](https://docs.openshift.com/container-platform/3.9/install_config/configuring_authentication.html#HTPasswdPasswordIdentityProvider).
 
 Perform these steps on your OpenShift master:
 Open `/etc/origin/master/master-config.yaml`. You have to remove any old `identityProviders` and replace it with our new one:
@@ -34,8 +38,7 @@ As you can see we will use `/etc/origin/openshift-htpasswd` as our user-to-passw
 
 Restart all relevant services on master and then on all the nodes:
 ```
-$ sudo systemctl restart atomic-openshift-master-api.service
-$ sudo systemctl restart atomic-openshift-master-controllers.service
+$ sudo systemctl restart atomic-openshift-master-api atomic-openshift-master-controllers
 ```
 
 ## Permission setup
@@ -47,14 +50,14 @@ We will need 3 accounts set up:
 
 Perform these steps on your OpenShift master:
 ```
-$ yum install httpd-tools
-$ htpasswd -Bb -c /etc/origin/openshift-htpasswd developer <password>
+$ yum install httpd-tools #should already be available with the installer
+$ htpasswd -B -c /etc/origin/openshift-htpasswd developer
 Adding password for user developer
 
-$ htpasswd -Bb /etc/origin/openshift-htpasswd admin <password>
+$ htpasswd -B /etc/origin/openshift-htpasswd admin
 Adding password for user admin
 
-$ htpasswd -Bb /etc/origin/openshift-htpasswd superadmin <password>
+$ htpasswd -B /etc/origin/openshift-htpasswd superadmin
 Adding password for user superadmin
 ```
 
@@ -64,8 +67,10 @@ Log into the webconsole (`https://<cluster-dns-name>:8443`) with all 3 usernames
 oc adm policy add-role-to-user registry-editor developer -n default
 oc adm policy add-role-to-user basic-user developer -n default
 oc adm policy add-role-to-user edit developer -n default
+
 oc adm policy add-role-to-user admin admin -n default
 oc adm policy add-role-to-user cluster-admin admin -n default
+
 oc adm policy add-cluster-role-to-user cluster-admin superadmin
 ```
 
@@ -73,9 +78,10 @@ oc adm policy add-cluster-role-to-user cluster-admin superadmin
 
 Now we should be able to log in remotely using the `oc` tool:
 ```
-oc login <dns-of-master>
+$ oc login <hostname-of-master>
 Username: superadmin
 Password: 
+$ oc whoami
 ```
 
 ## Access to the built-in registry
@@ -99,8 +105,9 @@ Edit your version of `daemon.json` for your OS. On an Linux and OSX machine this
         ]
 }
 ```
+*Note* this should not include the protocol scheme.
 
-You *must* restart your Docker daemon after this change either using the UI on OSX or on Linux restarting the service (`sudo systemctl restart docker`).
+You *must* restart your Docker daemon after this change using either the UI on OSX or on Linux restarting the service (`sudo systemctl restart docker`).
 
 ### Testing the registry access
 
