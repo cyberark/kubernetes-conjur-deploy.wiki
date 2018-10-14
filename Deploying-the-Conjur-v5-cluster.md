@@ -21,8 +21,8 @@ $ cd kubernetes-conjur-deploy
 Prepare your terminal environment as described in the [kubernetes-conjur-deploy README.md](https://github.com/cyberark/kubernetes-conjur-deploy#setup). An example is below.
 
 ```
-export OSHIFT_CLUSTER_ADMIN_USERNAME=cadmin # must match your configuration
-export OSHIFT_CONJUR_ADMIN_USERNAME=cadmin  # must match your configuration
+export OSHIFT_CLUSTER_ADMIN_USERNAME=superadmin # must match your configuration
+export OSHIFT_CONJUR_ADMIN_USERNAME=superadmin  # must match your configuration
 
 export CONJUR_NAMESPACE_NAME=conjur-cluster-5-1-2 # can be set to anything
 export CONJUR_APPLIANCE_IMAGE=registry2.itci.conjur.net/conjur-appliance:5.1.2 # must match your local appliance image
