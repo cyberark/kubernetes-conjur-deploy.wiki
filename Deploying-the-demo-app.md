@@ -29,7 +29,7 @@ export AUTHENTICATOR_ID=openshift-test # can be set to anything (should indicate
 export TEST_APP_NAMESPACE_NAME=test-app # can be set to anything
 ```
 
-As with the deployment step there are a series of scripts in the root of the repository numbered 0-7, each performs a step as described in the filename. The file `start` runs each in series to deploy the test app from start to finish. When complete, it will have deployed a small app that retrieves a secret using Summon and via the Conjur REST API and returns the secret when queried. Finally it will print out a demonstration of the secret having been successfully retrieved from Conjur.
+As with the deployment step there are a series of scripts in the root of the repository numbered 0-7, each performs a step as described in the filename. The file `start` runs each in series to deploy the test app from start to finish, though again the manual steps are recommended. When complete, it will have deployed a small app that retrieves a secret using Summon and via the Conjur REST API and returns the secret when queried. Finally it will print out a demonstration of the secret having been successfully retrieved from Conjur.
 
 ## Verify that it works
 When the final script is run, you will see that the two different flows (Conjur authentication via sidecar authenticator and via init container authenticator) are both able to retrieve a secret from Conjur either via Summon or using the Conjur REST API.
