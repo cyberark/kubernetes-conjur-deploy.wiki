@@ -33,6 +33,8 @@ export CONJUR_ADMIN_PASSWORD=SpecialSecret123
 export AUTHENTICATOR_ID=anything-I-like
 ```
 
+There are a series of scripts in the root of the repository numbered 0-8, each performs a step as described in the filename. The file `start` runs each in series to deploy the cluster from start to finish. When complete, it will have created a Conjur cluster comprised of one master, two standbys, and two followers. Finally it will print out the necessary info for interacting with Conjur.
+
 # Verifying that the cluster is deployed
 
 TODO
