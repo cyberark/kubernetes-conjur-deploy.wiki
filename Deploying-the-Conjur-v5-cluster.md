@@ -35,7 +35,7 @@ export DOCKER_REGISTRY_PATH=openshift-39.itci.conjur.net # must point to your op
 export PLATFORM=openshift
 ```
 
-There are a series of scripts in the root of the repository numbered 0-8, each performs a step as described in the filename. We recommend that you run the scripts individually in order; once you are familiar enough with the individual step scripts to diagnose issues, you may choose to run the `start` script instead. Once you have run all of the scripts you will have created a Conjur cluster comprised of one master, two standbys, and two followers. The final script will print out info needed for interacting with Conjur.
+There are a series of scripts in the root of the repository numbered 0-8 and each performs a step as described in the filename. We recommend that you run the scripts individually in order; once you are familiar enough with the individual step scripts to diagnose issues, you may choose to run the `start` script instead. Once you have run all of the scripts you will have created a Conjur cluster comprised of one master, two standbys, and two followers. The final script will print out info needed for interacting with Conjur.
 
 # Verifying that the cluster is deployed
 
